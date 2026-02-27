@@ -1,0 +1,24 @@
+{
+  "name": "open-api-converter",
+  "version": "0.1.0",
+  "description": "CLI: convert API Blueprint (.apib) to OpenAPI 3 YAML",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "apib2openapi": "bin/apib2openapi.js",
+    "openapi2html": "bin/openapi2html.js"
+  },
+  "scripts": {
+    "convert": "node bin/apib2openapi.js",
+    "test:smoke": "node bin/apib2openapi.js examples/sample.apib -o examples/sample.openapi.yaml --check --dummy",
+    "render:smoke": "node bin/openapi2html.js examples/output.yaml -o examples/output.html"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "api-spec-converter": "2.12.0",
+    "commander": "14.0.3",
+    "js-yaml": "4.1.1"
+  }
+}

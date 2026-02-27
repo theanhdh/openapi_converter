@@ -1,0 +1,75 @@
+openapi: 3.0.0
+info:
+  description: A simple API to manage pets.
+  title: Petstore API
+  version: ''
+servers:
+  - url: 'http://petstore.swagger.io/v1'
+paths:
+  /pets:
+    get:
+      parameters:
+        - description: Max items
+          example: '10'
+          in: query
+          name: limit
+          required: false
+          schema:
+            type: number
+      responses:
+        '200':
+          description: OK
+          headers: {}
+      tags:
+        - Pets
+      description: ''
+      operationId: List all pets
+      summary: List all pets
+    post:
+      responses:
+        '201':
+          description: Created
+          headers: {}
+      tags:
+        - Pets
+      description: ''
+      operationId: Create a pet
+      summary: Create a pet
+  '/pets/{petId}':
+    get:
+      parameters:
+        - description: ID of the pet
+          example: '1'
+          in: path
+          name: petId
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: OK
+          headers: {}
+        '404':
+          description: Not Found
+          headers: {}
+      tags:
+        - Pets
+      description: ''
+      operationId: Info for a specific pet
+      summary: Info for a specific pet
+components:
+  schemas:
+    Error:
+      properties:
+        code:
+          example: 400
+          type: number
+        message:
+          example: '"Error message"'
+          type: string
+      type: object
+    Pet: {}
+    Pet_Collection: {}
+tags:
+  - description: Resources related to pets in the API.
+    name: Pets

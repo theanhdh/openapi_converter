@@ -1,0 +1,36 @@
+openapi: 3.0.0
+info:
+  description: ''
+  title: Sample API
+  version: ''
+servers: []
+paths:
+  /ping:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              examples:
+                response:
+                  value:
+                    ok: true
+              schema:
+                example:
+                  ok: true
+                properties:
+                  ok:
+                    type: boolean
+                type: object
+          description: OK
+          headers: {}
+      tags:
+        - Health
+      description: ''
+      operationId: Ping
+      summary: Ping
+components:
+  schemas:
+    Ping: {}
+tags:
+  - name: Health

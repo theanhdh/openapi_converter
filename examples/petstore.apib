@@ -1,0 +1,51 @@
+FORMAT: 1A
+HOST: https://petstore.swagger.io/v2
+
+# Petstore API
+This is a sample Petstore server for API Blueprint demonstration.
+
+# Group Pets
+Resources related to pets in the store.
+
+## Pet [/pet/{petId}]
+A single pet object.
+
++ Parameters
+    + petId: 101 (number) - ID of the pet
+
+### Get Pet [GET]
+Returns a pet based on ID.
+
++ Response 200 (application/json)
+    + Attributes (Pet)
+
+### Update Pet [POST]
+Updates a pet in the store with form data.
+
++ Request (application/x-www-form-urlencoded)
+    + Attributes
+        + name: "Fluffy" (string) - Updated name
+        + status: "sold" (string) - Updated status
+
++ Response 200 (application/json)
+    + Attributes
+        + message: "Pet updated" (string)
+
+## Pets Collection [/pet]
+Collection of all available pets.
+
+### Create Pet [POST]
+Add a new pet to the store.
+
++ Request (application/json)
+    + Attributes (Pet)
+
++ Response 201 (application/json)
+    + Attributes (Pet)
+
+# Data Structures
+
+## Pet (object)
++ id: 101 (number) - Unique ID
++ name: "Doggie" (string) - Name of pet
++ status: "available" (string) - Status (available, pending, sold)

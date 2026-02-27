@@ -1,0 +1,45 @@
+FORMAT: 1A
+HOST: http://petstore.swagger.io/v1
+
+# Petstore API
+A simple API to manage pets.
+
+# Data Structures
+## Pet (object)
++ id: 1 (number, required) - Unique identifier
++ name: "Fido" (string, required) - Pet name
++ tag: "dog" (string) - Category tag
+
+## Error (object)
++ code: 400 (number)
++ message: "Error message" (string)
+
+# Group Pets
+Resources related to pets in the API.
+
+## Pet Collection [/pets{?limit}]
+### List all pets [GET]
++ Parameters
+    + limit: 10 (number, optional) - Max items
+
++ Response 200 (application/json)
+    + Attributes (array[Pet]) - Reference to Pet structure
+    
+### Create a pet [POST]
++ Request (application/json)
+    + Attributes (Pet) - Reference to Pet structure
+
++ Response 201
+    + Body
+        { "status": "created" }
+
+## Pet [/pets/{petId}]
++ Parameters
+    + petId: 1 (number) - ID of the pet
+
+### Info for a specific pet [GET]
++ Response 200 (application/json)
+    + Attributes (Pet) - Reference to Pet structure
+
++ Response 404
+    + Attributes (Error) - Reference to Error structure
